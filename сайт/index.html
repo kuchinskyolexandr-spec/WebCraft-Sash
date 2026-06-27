@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Саша | Преміальна веб-розробка</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #ffffff;
+            color: #0f172a;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Навігація з лінією-градієнтом */
+        nav {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 18px 0;
+            position: relative;
+        }
+
+        nav::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(to right, #1e3a8a, #0ea5e9, #e0f2fe);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: #0ea5e9;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: #0ea5e9;
+            transform: translateY(-1px);
+        }
+
+        /* Ефектна геро-секція */
+        header {
+            padding: 240px 0 140px 0;
+            text-align: center;
+            background: radial-gradient(140% 140% at 50% 0%, rgba(14, 165, 233, 0.12) 0%, rgba(30, 58, 138, 0.04) 40%, rgba(255, 255, 255, 0) 100%);
+        }
+
+        .badge {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1) 0%, rgba(30, 58, 138, 0.03) 100%);
+            color: #0284c7;
+            border: 1px solid rgba(14, 165, 233, 0.25);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 32px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 4.6rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            line-height: 1.15;
+            color: #1e3a8a;
+            margin-bottom: 28px;
+        }
+
+        .accent-text {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #475569;
+            font-weight: 400;
+            max-width: 800px;
+            margin: 0 auto 45px auto;
+            line-height: 1.6;
+        }
+
+        .header-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* Кнопки з покращеною анімацією */
+        .btn {
+            background: #1e3a8a;
+            color: #ffffff;
+            padding: 18px 40px;
+            border-radius: 16px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            display: inline-block;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(14, 165, 233, 0.35);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #1e3a8a;
+            border: 1px solid rgba(30, 58, 138, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: #f0f9ff;
+            border-color: #0ea5e9;
+            color: #0ea5e9;
+        }
+
+        /* Секції */
+        .section {
+            padding: 140px 0;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            text-align: center;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin-bottom: 16px;
+            letter-spacing: -1.5px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 80px auto;
+        }
+
+        .bg-light {
+            background: linear-gradient(180deg, #f8fafc 0%, #f0f9ff 100%);
+            border-top: 1px solid #e0f2fe;
+            border-bottom: 1px solid #e0f2fe;
+        }
+
+        /* Плитки стеку технологій */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            padding: 40px 20px;
+            border-radius: 24px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: #0ea5e9;
+            box-shadow: 0 25px 50px -15px rgba(14, 165, 233, 0.2);
+        }
+
+        .skill-item i {
+            font-size: 2.8rem;
+            color: #0ea5e9;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover i {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .skill-item p {
+            font-weight: 800;
+            font-size: 1.05rem;
+            color: #1e3a8a;
+        }
+
+        /* Можливості */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 32px;
+        }
+
+        .portfolio-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            border-color: #0ea5e9;
+            box-shadow: 0 30px 60px -20px rgba(14, 165, 233, 0.15);
+        }
+
+        .portfolio-img {
+            height: 220px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0ea5e9 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 3.5rem;
+        }
+
+        .portfolio-info {
+            padding: 36px;
+        }
+
+        .portfolio-info h3 {
+            font-size: 1.45rem;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+            font-weight: 800;
+        }
+
+        .portfolio-info p {
+            color: #475569;
+            font-size: 1rem;
+            margin-bottom: 28px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .tags span {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 10px;
+        }
+
+        /* Картки послуг */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            padding: 55px 45px;
+            border-radius: 28px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #0ea5e9;
+            box-shadow: 0 35px 60px -20px rgba(14, 165, 233, 0.12);
+        }
+
+        .card .icon-box {
+            width: 64px;
+            height: 64px;
+            background-color: rgba(14, 165, 233, 0.1);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .card i { font-size: 1.8rem; color: #0ea5e9; }
+        .card h3 { font-size: 1.5rem; margin-bottom: 14px; color: #1e3a8a; font-weight: 800; }
+        .card p { color: #475569; font-size: 1rem; margin-bottom: 32px; }
+        
+        .price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0284c7;
+            display: inline-block;
+            background: rgba(14, 165, 233, 0.08);
+            padding: 8px 16px;
+            border-radius: 10px;
+        }
+
+        /* Контакти */
+        .contact-box {
+            background: #ffffff;
+            border: 1px solid #e0f2fe;
+            border-radius: 40px;
+            padding: 70px 50px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 30px 60px -25px rgba(14, 165, 233, 0.08);
+        }
+
+        .contact-box h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1e3a8a;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn-tg {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            box-shadow: 0 10px 25px -5px rgba(14, 165, 233, 0.45);
+        }
+        .contact-btn-tg:hover {
+            background: #0284c7;
+        }
+
+        .contact-btn-mail {
+            background: #1e3a8a;
+            box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.35);
+        }
+        .contact-btn-mail:hover {
+            background: #172554;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+            color: #64748b;
+            font-size: 1rem;
+            border-top: 1px solid #f1f5f9;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container nav-container">
+            <a href="#" class="logo">Саша<span>.Dev</span></a>
+            <ul class="nav-links">
+                <li><a href="#skills">Технології</a></li>
+                <li><a href="#capabilities">Що я можу</a></li>
+                <li><a href="#services">Послуги</a></li>
+                <li><a href="#contact">Контакти</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header>
+        <div class="container">
+            <span class="badge">Готовий до складних та цікавих завдань</span>
+            <h1>Професійна веб-розробка<br>від <span class="accent-text">Саші</span></h1>
+            <div class="subtitle">Маю глибокі технічні знання сучасного вебу та здатний реалізувати проєкт будь-якої складності. Фокусуюся на чистому коді, швидкості роботи та бездоганному інтерфейсі.</div>
+            <div class="header-buttons">
+                <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-paper-plane" style="margin-right: 8px;"></i> Обговорити ідею</a>
+                <a href="#capabilities" class="btn btn-secondary">Що я вмію робити</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="skills" class="container section">
+        <h2 class="section-title">Мій актуальний стек</h2>
+        <p class="section-subtitle">База інструментів, якими я володію на високому рівні для створення швидких рішень:</p>
+        <div class="skills-grid">
+            <div class="skill-item"><i class="fa-brands fa-html5"></i><p>HTML5</p></div>
+            <div class="skill-item"><i class="fa-brands fa-css3-alt"></i><p>CSS3</p></div>
+            <div class="skill-item"><i class="fa-brands fa-js"></i><p>JavaScript</p></div>
+            <div class="skill-item"><i class="fa-brands fa-bootstrap"></i><p>Bootstrap</p></div>
+            <div class="skill-item"><i class="fa-brands fa-git-alt"></i><p>Git / GitHub</p></div>
+            <div class="skill-item"><i class="fa-solid fa-code"></i><p>VS Code</p></div>
+        </div>
+    </section>
+
+    <section id="capabilities" class="bg-light section">
+        <div class="container">
+            <h2 class="section-title">Які проєкти я можу реалізувати</h2>
+            <p class="section-subtitle">Мої технічні навички дозволяють створювати сучасні вебресурси за найвищими стандартами якості:</p>
+            
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <div class="portfolio-img"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                    <div class="portfolio-info">
+                        <h3>100% Адаптивні інтерфейси</h3>
+                        <p>Вмію проектувати та кодити гнучкі сітки, які однаково ідеально виглядають на екранах смартфонів, планшетів та 4K моніторів.</p>
+                        <div class="tags"><span>Flexbox</span><span>Grid CSS</span><span>Media Queries</span></div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="portfolio-info">
+                        <h3>Оптимізація та швидкість</h3>
+                        <p>Знаю, як оптимізувати завантаження сторінок за допомогою чистої структури коду, правильних форматів зображень та мінімізації скриптів.</p>
+                        <div class="tags"><span>SEO-friendly</span><span>PageSpeed</span><span>Clean Code</span></div>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <div class="portfolio-img"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <div class="portfolio-info">
+                        <h3>Сучасна інтерактивність</h3>
+                        <p>Можу створювати динамічні елементи на сайті: складні випадаючі меню, модальні вікна, кастомні слайдери та плавну анімацію.</p>
+                        <div class="tags"><span>JS Скрипти</span><span>CSS-анімації</span><span>DOM API</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="container section">
+        <h2 class="section-title">Формати розробки</h2>
+        <p class="section-subtitle">Готовий взятися за розробку та надати якісний результат під ваші завдання</p>
+        
+        <div class="services-grid">
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-gauge-high"></i></div>
+                <h3>Landing Page</h3>
+                <p>Розробка ефективної посадкової сторінки під ключ. Чітка структура блоків, націлена на максимальне утримання уваги користувача.</p>
+                <span class="price">Індивідуальний підхід</span>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-address-card"></i></div>
+                <h3>Сайт-візитка / Портфоліо</h3>
+                <p>Створення стильного цифрового простору для експертів чи компаній, що виділить вас серед конкурентів на ринку.</p>
+                <span class="price">Індивідуальний підхід</span>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-code-branch"></i></div>
+                <h3>Кастомний фронтенд</h3>
+                <p>Верстка складних дизайнерських макетів з точним збереженням усіх відступів, шрифтів, ефектів та інтерактивних скриптів.</p>
+                <span class="price">Індивідуальний підхід</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="bg-light section">
+        <div class="container">
+            <h2 class="section-title">Зв'язок зі мною</h2>
+            <p class="section-subtitle">Шукаєте надійного розробника, який горить своєю справою? Давайте обговоримо ваш майбутній проєкт!</p>
+            
+            <div class="contact-box">
+                <h3>Давайте створимо щось круте разом</h3>
+                <p style="color: #64748b; margin-top: 12px; font-size: 1.05rem;">Детально розберу вашу ідею, підкажу найкращі технічні рішення та безкоштовно проконсультую щодо структури сайту.</p>
+                <div class="contact-buttons">
+                    <a href="https://t.me/intelshade" target="_blank" class="btn contact-btn-tg">
+                        <i class="fa-brands fa-telegram" style="margin-right: 8px;"></i> Написати у Telegram
+                    </a>
+                    <a href="mailto:cassijn25@gmail.com" class="btn contact-btn-mail">
+                        <i class="fa-solid fa-envelope" style="margin-right: 8px;"></i> Надіслати Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Саша WebDev. Усі права захищені.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
